@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: oklch(0.971 0.012 95);
+  --paper-2: oklch(0.945 0.015 92);
+  --ink: oklch(0.205 0.012 110);
+  --ink-soft: oklch(0.38 0.012 110);
+  --honey: oklch(0.8 0.135 78);
+  --honey-deep: oklch(0.7 0.145 64);
+  --hemp: oklch(0.6 0.075 142);
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--honey);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-6;
+  }
+
+  /* Button system — section 2 */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200;
+    @apply font-body;
+  }
+
+  .btn--solid {
+    @apply bg-ink text-paper;
+  }
+  .btn--solid:hover {
+    @apply bg-honey-deep text-ink;
+  }
+
+  .btn--honey {
+    @apply bg-honey text-ink;
+  }
+  .btn--honey:hover {
+    @apply bg-honey-deep;
+  }
+
+  .btn--ghost {
+    @apply border border-ink bg-transparent text-ink;
+  }
+  .btn--ghost:hover {
+    @apply bg-ink text-paper;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink-soft;
+  }
+
+  .hex {
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+}
+
+@layer utilities {
+  .marquee-track {
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+}
